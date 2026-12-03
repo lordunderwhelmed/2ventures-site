@@ -70,6 +70,8 @@
     -webkit-text-stroke:1px rgba(244,242,236,.14);
   }
   .kw-frame.active{opacity:1;transform:scale(1)}
+  /* last frame: the NATO panel photo shown as a photo (no letterform mask), same crossfade as the other frames */
+  .kw-frame--photo{-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-stroke:0;background-position:50% 35%;background-repeat:no-repeat;background-color:#0c0b09}
   @supports not (background-clip:text){
     .kw-frame{color:#f4f2ec;-webkit-text-fill-color:#f4f2ec;background-image:none !important}
   }
@@ -506,6 +508,7 @@
 <img class="seq-preload" data-i="1" src="img/far-person-vision-hero.jpg" alt="" style="display:none">
 <img class="seq-preload" data-i="2" src="img/capability-factories.jpg" alt="" style="display:none">
 <img class="seq-preload" data-i="3" src="img/drone-dominance.jpeg" alt="" style="display:none">
+<img class="seq-preload" data-i="4" src="img/nato-dps-panel.jpg" alt="" style="display:none">
 
 <div class="intro-pin" id="introPin">
   <div class="intro-stage" id="introStage">
@@ -513,6 +516,7 @@
     <div class="kw-frame" data-i="1" style="background-image:url(img/far-person-vision-hero.jpg)">Autonomy</div>
     <div class="kw-frame" data-i="2" style="background-image:url(img/capability-factories.jpg)">Procurement</div>
     <div class="kw-frame" data-i="3" style="background-image:url(img/drone-dominance.jpeg)">Dominance</div>
+    <div class="kw-frame kw-frame--photo" data-i="4" role="img" aria-label="Marc C Lange on the Deep Precision Strike panel at the NATO Deep Precision Strike Industry Day" style="background-image:url(img/nato-dps-panel.jpg)"></div>
     <p class="intro-quote intro-quote--lead">"One of the best thinkers on modern warfare." — Perry Boyle, former Head of Equities, Point72 Capital</p>
     <div class="intro-caption">
       <span class="intro-tag">Marc C Lange · Senior Advisor</span>

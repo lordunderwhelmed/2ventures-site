@@ -127,31 +127,33 @@
   body.in-intro .rail-side,body.in-intro .menu-list,
   body.in-intro .kinetic-stage,body.in-intro .scroll-hint{
     opacity:0 !important;transition:none !important;pointer-events:none !important}
-  .nav{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:20px 0 16px;flex-wrap:wrap;background:linear-gradient(var(--bg) 86%,transparent)}
-  header .wrap{padding-left:clamp(32px,5.5vw,88px);padding-right:clamp(32px,5.5vw,88px)}
+  .nav{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-top:20px;padding-bottom:16px;flex-wrap:wrap;background:linear-gradient(var(--bg) 86%,transparent)}
   .brand{font-size:14px;font-weight:600;letter-spacing:.01em;white-space:nowrap}
   .brand span{color:var(--faint);font-weight:400;margin-left:10px}
-  .nav ul{display:flex;gap:24px;list-style:none;flex-wrap:wrap}
+  .nav ul{display:flex;align-items:center;gap:24px;list-style:none;flex-wrap:wrap}
   .nav a{font-size:12.5px;color:var(--mut);letter-spacing:.02em;transition:color .15s;cursor:pointer}
   .nav a:hover,.nav a.active{color:var(--ink)}
+  /* Book button in the bar: cf-send look (filled, 14px), not the quiet menu-item look */
+  .nav a.cf-send,.nav a.cf-send:hover{color:var(--bg);font-size:14px;letter-spacing:0}
   @media (max-width:640px){.brand span{display:none}}
 
   /* ---------- mobile header: brand row + a hamburger-triggered dropdown (replaces the
      clipped horizontally-scrolling nav row, which had no way to reach every item) ---------- */
   .nav-toggle{display:none}
   @media (max-width:767px){
-    .nav{flex-wrap:wrap;flex-direction:row;align-items:center;justify-content:space-between;gap:9px;padding:14px 0 10px}
+    .nav{flex-wrap:wrap;flex-direction:row;align-items:center;justify-content:space-between;gap:9px;padding-top:14px;padding-bottom:10px}
     .nav-toggle{
       display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;
       width:44px;height:44px;border:1px solid var(--line);background:none;border-radius:2px;cursor:pointer;flex:0 0 auto;
     }
     .nav-toggle span{display:block;width:20px;height:1.5px;background:var(--ink)}
     .nav ul{
-      display:none;flex-direction:column;flex-wrap:nowrap;gap:0;
+      display:none;flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:0;
       width:100%;padding:6px 0 4px;margin-top:8px;border-top:1px solid var(--line);
     }
     .nav ul.open{display:flex}
     .nav a{white-space:nowrap;font-size:14px;display:flex;align-items:center;min-height:44px}
+    .nav a.cf-send{display:inline-flex;justify-content:center}
   }
 
   /* ---------- intro statement ---------- */
@@ -533,6 +535,7 @@
     <a class="brand" href="#top" data-goto="#top"><img src="img/logos/2v.png" alt="2 Ventures" onerror="this.style.display='none'">Marc C Lange<span>2 Ventures</span></a>
     <button class="nav-toggle" id="navToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span></button>
     <ul id="navlinks">
+      <li><a class="cf-send" href="https://calendly.com/mcl-2v/one-hour-with-marc" target="_blank" rel="noopener">Book</a></li>
       <li><a href="#about" data-goto="#about">About</a></li>
       <li><a href="#advisory" data-goto="#advisory">Advisory</a></li>
       <li><a href="#speaking" data-goto="#speaking">Speaking</a></li>

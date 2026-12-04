@@ -474,6 +474,9 @@
   .contact-form input:focus,.contact-form textarea:focus{border-color:var(--ink)}
   .cf-send{font:inherit;font-size:14px;font-weight:600;background:var(--ink);color:var(--bg);border:0;border-radius:2px;padding:12px 28px;cursor:pointer;width:fit-content;transition:opacity .15s}
   .cf-send:hover{opacity:.85}
+  a.cf-send{display:inline-block;text-decoration:none}
+  .sec-body a.cf-send{border-bottom:0}
+  .cf-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
   .cf-hp{position:absolute !important;left:-9999px !important;width:1px;height:1px;overflow:hidden}
 
   .contact-links{display:grid;gap:6px;font-size:clamp(19px,2.6vw,28px);letter-spacing:-.01em}
@@ -600,7 +603,7 @@
     </div>
 
     <div class="rail-side" data-idx="0">
-      <span class="tag">2 Ventures · Berlin · Barcelona · San Francisco</span>
+      <span class="tag">2 Ventures · Berlin · Barcelona</span>
       <p>Advisor to investors and governments on unmanned systems, military autonomy, and defense procurement.<br>
       <span class="mut">Author of TECH WARS. 20 years in technology leadership, more than 10 in aerospace, defense, and AI.</span></p>
     </div>
@@ -627,7 +630,7 @@
 
   <!-- intro statement -->
   <section class="statement wrap">
-    <span class="tag">2 Ventures · Berlin · Barcelona · San Francisco</span>
+    <span class="tag">2 Ventures · Berlin · Barcelona</span>
     <h1>Advisor to investors and governments on unmanned systems, military autonomy, and defense procurement.<br>
     <span class="mut">Author of TECH WARS. 20 years in technology leadership, more than 10 in aerospace, defense, and AI.</span></h1>
   </section>
@@ -695,7 +698,7 @@
         <figure class="sec-figure" style="max-width:280px">
           <img src="img/marc-avatar.jpeg" alt="Marc C Lange">
           <figcaption>Marc C Lange · 2 Ventures</figcaption>
-          <p class="small" style="margin-top:6px"><a href="https://calendly.com/mcl-2v/one-hour-with-marc" target="_blank" rel="noopener">Book an hour with me</a></p>
+          <p class="small" style="margin-top:clamp(28px,4vw,44px)"><a class="cf-send" href="https://calendly.com/mcl-2v/one-hour-with-marc" target="_blank" rel="noopener">Book an hour with me</a></p>
         </figure>
       </div>
     </div>
@@ -978,10 +981,10 @@
           <label>Message<textarea aria-label="Message" name="message" rows="6" required></textarea></label>
           <!-- robot filters: honeypot field (hidden from humans) + minimum-fill-time check -->
           <label class="cf-hp" aria-hidden="true">Company<input aria-label="Company" type="text" name="company" tabindex="-1" autocomplete="off"></label>
-          <button type="submit" class="cf-send">Send</button>
+          <div class="cf-actions"><button type="submit" class="cf-send">Send</button><a class="cf-send" href="https://calendly.com/mcl-2v/one-hour-with-marc" target="_blank" rel="noopener">Take the shortcut</a></div>
           <p class="cf-status" id="cfStatus" style="display:none;font-size:13px;color:var(--mut);margin:0" aria-live="polite"></p>
         </form>
-        <p class="small">For advisory engagements, speaking invitations, or investment due diligence. Berlin · Barcelona · San Francisco.</p>
+        <p class="small">For advisory engagements, speaking invitations, or investment due diligence. Berlin · Barcelona.</p>
       </div>
     </div>
   </section>

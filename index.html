@@ -69,6 +69,8 @@
     -webkit-text-stroke:1px rgba(244,242,236,.14);
   }
   .kw-frame.active{opacity:1;transform:scale(1)}
+  /* last frame: the NATO panel photo shown as a photo (no letterform mask), same crossfade as the other frames */
+  .kw-frame--photo{-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-stroke:0;background-position:50% 35%;background-repeat:no-repeat;background-color:#0c0b09}
   @supports not (background-clip:text){
     .kw-frame{color:#f4f2ec;-webkit-text-fill-color:#f4f2ec;background-image:none !important}
   }
@@ -90,12 +92,12 @@
   @media (max-width:960px) and (max-height:520px){
     .kw-frame{font-size:clamp(36px,9vw,110px)}
     .intro-caption{bottom:10px;gap:4px}
-    .intro-quote{font-size:11px;max-width:52ch;padding:0 12px}
-    .intro-tag{font-size:10px}
-    .intro-hint{font-size:9px}
+    .intro-quote{font-size:12px;max-width:52ch;padding:0 12px}
+    .intro-tag{font-size:12px}
+    .intro-hint{font-size:12px}
   }
   .intro-tag{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
-  .intro-hint{font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.6;animation:hintpulse 1.8s ease-in-out infinite}
+  .intro-hint{font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.6;animation:hintpulse 1.8s ease-in-out infinite}
   /* iOS Safari: 100vh is the viewport WITHOUT the bottom toolbar, so the caption
      (name tag + Scroll hint) sat underneath the toolbar on first load and nothing
      told a phone reader to scroll. Lift the caption by exactly the toolbar's share
@@ -124,31 +126,34 @@
   body.in-intro .rail-side,body.in-intro .menu-list,
   body.in-intro .kinetic-stage,body.in-intro .scroll-hint{
     opacity:0 !important;transition:none !important;pointer-events:none !important}
-  .nav{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:20px 0 16px;flex-wrap:wrap;background:linear-gradient(var(--bg) 86%,transparent)}
-  header .wrap{padding-left:clamp(32px,5.5vw,88px);padding-right:clamp(32px,5.5vw,88px)}
+  .nav{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-top:20px;padding-bottom:16px;flex-wrap:wrap;background:linear-gradient(var(--bg) 86%,transparent)}
   .brand{font-size:14px;font-weight:600;letter-spacing:.01em;white-space:nowrap}
   .brand span{color:var(--faint);font-weight:400;margin-left:10px}
-  .nav ul{display:flex;gap:24px;list-style:none;flex-wrap:wrap}
+  .nav ul{display:flex;align-items:center;gap:24px;list-style:none;flex-wrap:wrap}
   .nav a{font-size:12.5px;color:var(--mut);letter-spacing:.02em;transition:color .15s;cursor:pointer}
   .nav a:hover,.nav a.active{color:var(--ink)}
+  /* Book button in the bar: cf-send look (filled, 14px), not the quiet menu-item look */
+  .nav a.cf-send,.nav a.cf-send:hover{color:var(--bg);font-size:14px;letter-spacing:0}
+  .nav a.cf-send{display:inline-block;line-height:1;padding:9px 28px}   /* 04.12. Marc: menu Book button 30% lower (measured 46.4px -> 32px) */
   @media (max-width:640px){.brand span{display:none}}
 
   /* ---------- mobile header: brand row + a hamburger-triggered dropdown (replaces the
      clipped horizontally-scrolling nav row, which had no way to reach every item) ---------- */
   .nav-toggle{display:none}
   @media (max-width:767px){
-    .nav{flex-wrap:wrap;flex-direction:row;align-items:center;justify-content:space-between;gap:9px;padding:14px 0 10px}
+    .nav{flex-wrap:wrap;flex-direction:row;align-items:center;justify-content:space-between;gap:9px;padding-top:14px;padding-bottom:10px}
     .nav-toggle{
       display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;
       width:44px;height:44px;border:1px solid var(--line);background:none;border-radius:2px;cursor:pointer;flex:0 0 auto;
     }
     .nav-toggle span{display:block;width:20px;height:1.5px;background:var(--ink)}
     .nav ul{
-      display:none;flex-direction:column;flex-wrap:nowrap;gap:0;
+      display:none;flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:0;
       width:100%;padding:6px 0 4px;margin-top:8px;border-top:1px solid var(--line);
     }
     .nav ul.open{display:flex}
     .nav a{white-space:nowrap;font-size:14px;display:flex;align-items:center;min-height:44px}
+    .nav a.cf-send{display:inline-flex;justify-content:center;min-height:0;line-height:1;padding:9px 28px}   /* 30% lower (measured 46.4px -> 32px) */
   }
 
   /* ---------- intro statement ---------- */
@@ -385,7 +390,7 @@
     background:repeating-linear-gradient(135deg,var(--bg-soft),var(--bg-soft) 10px,#f2f1ed 10px,#f2f1ed 20px);
     display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1.5rem;gap:6px;
   }
-  .photo-slot .tag{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);font-weight:600}
+  .photo-slot .tag{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);font-weight:600}
   .photo-slot p{font-size:12.5px;color:var(--mut);max-width:26ch;line-height:1.5}
 
   .cards{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-top:1.6rem}
@@ -398,7 +403,7 @@
 
   .events{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.2rem;margin-top:1rem}
   .event{padding:1.2rem 1.3rem;border:1px solid var(--line);border-radius:2px}
-  .event .meta{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);margin-bottom:.5rem}
+  .event .meta{font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);margin-bottom:.5rem}
   .event h3{font-size:.92rem;font-weight:600;margin-bottom:.35rem}
   .event p{font-size:.83rem;color:var(--mut);line-height:1.55}
   .photo-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2rem;align-items:start}
@@ -471,6 +476,9 @@
   .contact-form input:focus,.contact-form textarea:focus{border-color:var(--ink)}
   .cf-send{font:inherit;font-size:14px;font-weight:600;background:var(--ink);color:var(--bg);border:0;border-radius:2px;padding:12px 28px;cursor:pointer;width:fit-content;transition:opacity .15s}
   .cf-send:hover{opacity:.85}
+  a.cf-send{display:inline-block;text-decoration:none}
+  .sec-body a.cf-send{border-bottom:0}
+  .cf-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
   .cf-hp{position:absolute !important;left:-9999px !important;width:1px;height:1px;overflow:hidden}
 
   .contact-links{display:grid;gap:6px;font-size:clamp(19px,2.6vw,28px);letter-spacing:-.01em}
@@ -505,6 +513,7 @@
 <img class="seq-preload" data-i="1" src="img/far-person-vision-hero.jpg" alt="" style="display:none">
 <img class="seq-preload" data-i="2" src="img/capability-factories.jpg" alt="" style="display:none">
 <img class="seq-preload" data-i="3" src="img/drone-dominance.jpeg" alt="" style="display:none">
+<img class="seq-preload" data-i="4" src="img/nato-dps-panel.jpg" alt="" style="display:none">
 
 <div class="intro-pin" id="introPin">
   <div class="intro-stage" id="introStage">
@@ -512,6 +521,7 @@
     <div class="kw-frame" data-i="1" style="background-image:url(img/far-person-vision-hero.jpg)">Autonomy</div>
     <div class="kw-frame" data-i="2" style="background-image:url(img/capability-factories.jpg)">Procurement</div>
     <div class="kw-frame" data-i="3" style="background-image:url(img/drone-dominance.jpeg)">Dominance</div>
+    <div class="kw-frame kw-frame--photo" data-i="4" role="img" aria-label="Marc C Lange on the Deep Precision Strike panel at the NATO Deep Precision Strike Industry Day" style="background-image:url(img/nato-dps-panel.jpg)"></div>
     <p class="intro-quote intro-quote--lead">"One of the best thinkers on modern warfare." — Perry Boyle, former Head of Equities, Point72 Capital</p>
     <div class="intro-caption">
       <span class="intro-tag">Marc C Lange · Senior Advisor</span>
@@ -525,6 +535,7 @@
     <a class="brand" href="#top" data-goto="#top"><img src="img/logos/2v.png" alt="2 Ventures" onerror="this.style.display='none'">Marc C Lange<span>2 Ventures</span></a>
     <button class="nav-toggle" id="navToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span></button>
     <ul id="navlinks">
+      <li><a class="cf-send" href="https://calendly.com/mcl-2v/one-hour-with-marc" target="_blank" rel="noopener">Book</a></li>
       <li><a href="#about" data-goto="#about">About</a></li>
       <li><a href="#advisory" data-goto="#advisory">Advisory</a></li>
       <li><a href="#speaking" data-goto="#speaking">Speaking</a></li>
@@ -595,7 +606,7 @@
     </div>
 
     <div class="rail-side" data-idx="0">
-      <span class="tag">2 Ventures · Berlin · Barcelona · San Francisco</span>
+      <span class="tag">2 Ventures · Berlin · Barcelona</span>
       <p>Advisor to investors and governments on unmanned systems, military autonomy, and defense procurement.<br>
       <span class="mut">Author of TECH WARS. 20 years in technology leadership, more than 10 in aerospace, defense, and AI.</span></p>
     </div>
@@ -622,7 +633,7 @@
 
   <!-- intro statement -->
   <section class="statement wrap">
-    <span class="tag">2 Ventures · Berlin · Barcelona · San Francisco</span>
+    <span class="tag">2 Ventures · Berlin · Barcelona</span>
     <h1>Advisor to investors and governments on unmanned systems, military autonomy, and defense procurement.<br>
     <span class="mut">Author of TECH WARS. 20 years in technology leadership, more than 10 in aerospace, defense, and AI.</span></h1>
   </section>
@@ -690,6 +701,7 @@
         <figure class="sec-figure" style="max-width:280px">
           <img src="img/marc-avatar.jpeg" alt="Marc C Lange">
           <figcaption>Marc C Lange · 2 Ventures</figcaption>
+          <p class="small" style="margin-top:clamp(28px,4vw,44px)"><a class="cf-send" href="https://calendly.com/mcl-2v/one-hour-with-marc" target="_blank" rel="noopener">Book an hour with me</a></p>
         </figure>
       </div>
     </div>
@@ -734,7 +746,7 @@
     <div class="wrap sec-grid">
       <div class="sec-label reveal">Advisory &amp; Consulting</div>
       <div class="reveal">
-        <div class="sec-head kinetic-head" style="margin-top:0">Where the engagement goes.</div>
+        <div class="sec-head kinetic-head" style="margin-top:0">Helping investors avoid bad decisions.</div>
         <div class="sec-body">
           <p>
             The work is analytical, not promotional. Clients are MoD procurement offices and
@@ -769,6 +781,9 @@
             European and transatlantic defense market. Please contact Marc through your
             investor if you are interested in working with him.</p>
           </div>
+        </div>
+        <div class="sec-body" style="margin-top:clamp(20px,3vw,32px)">
+          <p><a class="cf-send" href="https://calendly.com/mcl-2v/one-hour-with-marc" target="_blank" rel="noopener">Book an hour with me</a></p>
         </div>
         <div class="logo-row">
           <img src="img/logos/nasa.png" alt="NASA" onerror="this.style.display='none'">
@@ -865,6 +880,14 @@
           <div class="swiper-wrapper">
             <div class="swiper-slide">
               <div class="press-card">
+                <div class="row"><span class="press-outlet">Via Satellite</span><span class="press-date">October 2026</span></div>
+                <p class="press-title">Russia&rsquo;s LEO Advances Put New Pressure on Europe to Bolster its Space Security</p>
+                <p class="press-desc">On why Europe&rsquo;s IRIS&sup2; may arrive too late against Russia&rsquo;s RASSVET constellation.</p>
+                <a class="press-link" href="https://www.satellitetoday.com/government-military/2026/10/07/russias-leo-advances-put-new-pressure-on-europe-to-bolster-its-space-security/" target="_blank" rel="noopener">Read &#8599;&#xFE0E;</a>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="press-card">
                 <div class="row"><span class="press-outlet">Financial Times</span><span class="press-date">June 2026</span></div>
                 <p class="press-title">Ukraine builds cheap alternative to US Patriot missiles</p>
                 <p class="press-desc">On why anti-ballistic interceptors are hard to test.</p>
@@ -956,15 +979,15 @@
       <div class="sec-body reveal">
         <div class="sec-head kinetic-head" style="margin-top:0;margin-bottom:8px">Get in touch.</div>
         <form class="contact-form" id="contactForm">
-          <label>Name<input type="text" name="name" autocomplete="name" required></label>
-          <label>Email<input type="email" name="email" autocomplete="email" required></label>
-          <label>Message<textarea name="message" rows="6" required></textarea></label>
+          <label>Name<input aria-label="Name" type="text" name="name" autocomplete="name" required></label>
+          <label>Email<input aria-label="Email" type="email" name="email" autocomplete="email" required></label>
+          <label>Message<textarea aria-label="Message" name="message" rows="6" required></textarea></label>
           <!-- robot filters: honeypot field (hidden from humans) + minimum-fill-time check -->
-          <label class="cf-hp" aria-hidden="true">Company<input type="text" name="company" tabindex="-1" autocomplete="off"></label>
-          <button type="submit" class="cf-send">Send</button>
+          <label class="cf-hp" aria-hidden="true">Company<input aria-label="Company" type="text" name="company" tabindex="-1" autocomplete="off"></label>
+          <div class="cf-actions"><button type="submit" class="cf-send">Send</button><a class="cf-send" href="https://calendly.com/mcl-2v/one-hour-with-marc" target="_blank" rel="noopener">Take the shortcut</a></div>
           <p class="cf-status" id="cfStatus" style="display:none;font-size:13px;color:var(--mut);margin:0" aria-live="polite"></p>
         </form>
-        <p class="small">For advisory engagements, speaking invitations, or investment due diligence. Berlin · Barcelona · San Francisco.</p>
+        <p class="small">For advisory engagements, speaking invitations, or investment due diligence. Berlin · Barcelona.</p>
       </div>
     </div>
   </section>

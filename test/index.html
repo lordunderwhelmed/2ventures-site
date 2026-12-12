@@ -283,6 +283,9 @@
     @media (max-width:960px) and (max-height:520px){.scroll-hint{bottom:calc(10px + (100vh - 100svh))}}
   }
   @media (max-width:960px) and (max-height:520px){.scroll-hint{bottom:10px}}
+  /* very short phones (320x568): sit lower so it clears the quote text above it */
+  @media (max-height:600px){.scroll-hint{bottom:12px}}
+  @supports (height:100svh){@media (max-height:600px){.scroll-hint{bottom:calc(12px + (100vh - 100svh))}}}
   .scroll-hint.visible{opacity:1}
   .scroll-hint .intro-hint{opacity:.85;color:var(--ink)}
   @keyframes scrollhint{0%{transform:translateY(-8px);opacity:0}35%{transform:translateY(0);opacity:1}70%{transform:translateY(0);opacity:1}100%{transform:translateY(6px);opacity:0}}
@@ -474,7 +477,7 @@
   .press-track .press-card{padding-bottom:2.6rem}
   .ent-logo{position:absolute;right:14px;bottom:12px;height:30px;width:auto;max-width:140px;object-fit:contain;opacity:.95;display:block}
   .event--nato{grid-column:1/-1;padding-bottom:3.4rem}
-  .nato-fig{margin:0;max-width:760px}
+  .nato-fig{margin:0;max-width:640px}
   .nato-fig img{display:block;width:100%;height:auto;max-height:420px;object-fit:cover;border-radius:2px}
   .nato-fig .nato-ph{display:none}
   .nato-fig.missing .nato-ph{display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;width:100%;border:1px dashed var(--faint);color:var(--faint);font-size:12px;letter-spacing:.04em;text-align:center;padding:0 12px;background:var(--bg-soft)}

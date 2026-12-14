@@ -415,7 +415,7 @@
   .event .meta{font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);margin-bottom:.5rem}
   .event h3{font-size:.92rem;font-weight:600;margin-bottom:.35rem}
   .event p{font-size:.83rem;color:var(--mut);line-height:1.55}
-  .photo-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2rem;align-items:start}
+  .photo-row{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem;margin-top:2rem;align-items:start}
   .photo-row figure{margin:0}
   .photo-row img{width:100%;height:clamp(180px,17vw,260px);object-fit:cover;object-position:center;border-radius:2px}
   @media (max-width:900px){.photo-row{grid-template-columns:1fr 1fr}.photo-row img{height:clamp(200px,24vw,280px)}}
@@ -844,6 +844,10 @@
         </div>
         <div class="photo-row">
           <figure>
+            <img src="img/nato-dps-industry-day.jpg" alt="Marc C Lange speaking on a panel at the NATO Deep Precision Strike Capabilities Industry Day, Brussels" style="object-position:50% 30%">
+            <figcaption style="margin-top:9px;font-size:12.5px;color:var(--faint)">NATO Deep Precision Strike Capabilities Industry Day</figcaption>
+          </figure>
+          <figure>
             <img src="img/panel-patrick-schneider-sikorsky.jpg" alt="Marc C Lange moderating a panel with Patrick Schneider-Sikorsky">
             <figcaption style="margin-top:9px;font-size:12.5px;color:var(--faint)">Panel with Patrick Schneider-Sikorsky</figcaption>
           </figure>
@@ -857,13 +861,8 @@
           </figure>
         </div>
         <div class="events">
-          <div class="event event--nato">
-            <figure class="nato-fig">
-              <!-- IMAGE SLOT: Marc hands over the new NATO picture; drop it at img/nato-dps-industry-day.jpg (no code change needed) -->
-              <img src="img/nato-dps-industry-day.jpg" alt="NATO Deep Precision Strike Capabilities Industry Day, Brussels" onerror="this.parentNode.classList.add('missing');this.style.display='none'">
-              <div class="nato-ph" aria-hidden="true">Image slot: img/nato-dps-industry-day.jpg</div>
-              <figcaption>NATO Deep Precision Strike Capabilities Industry Day</figcaption>
-            </figure>
+          <div class="event">
+            <h3>NATO Deep Precision Strike Capabilities Industry Day</h3>
             <img class="ent-logo" src="img/logos/nato.png" alt="NATO" onerror="this.style.display='none'">
           </div>
           <div class="event">

@@ -287,6 +287,8 @@
   @media (max-height:600px){.scroll-hint{bottom:12px}}
   @supports (height:100svh){@media (max-height:600px){.scroll-hint{bottom:calc(12px + (100vh - 100svh))}}}
   .scroll-hint.visible{opacity:1}
+  /* 15.12. Marc: the cue must never sit on text. It fades out the moment the page content below the rail (About) starts to enter the screen. */
+  .scroll-hint.hint-off{opacity:0 !important}
   .scroll-hint .intro-hint{opacity:.85;color:var(--ink)}
   @keyframes scrollhint{0%{transform:translateY(-8px);opacity:0}35%{transform:translateY(0);opacity:1}70%{transform:translateY(0);opacity:1}100%{transform:translateY(6px);opacity:0}}
 
@@ -1183,6 +1185,18 @@
     scrollHint.classList.add('visible');
     document.body.classList.add('rail-zone');
   }
+  (function () {
+    var below = document.querySelector('.below');
+    var tick = false;
+    function check() {
+      tick = false;
+      if (!below) return;
+      scrollHint.classList.toggle('hint-off', below.getBoundingClientRect().top < window.innerHeight);
+    }
+    window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(check); } }, { passive: true });
+    window.addEventListener('resize', check);
+    check();
+  })();
   function hideRailOverlay() {
     menuList.classList.remove('visible');
     kineticStage.classList.remove('visible');

@@ -287,6 +287,31 @@
   @media (max-height:600px){.scroll-hint{bottom:12px}}
   @supports (height:100svh){@media (max-height:600px){.scroll-hint{bottom:calc(12px + (100vh - 100svh))}}}
   .scroll-hint.visible{opacity:1}
+  /* 17.12. Marc (via Her): the cue still overlapped text on phones. Cause: on iOS the cue is lifted by the toolbar share (100vh - 100svh) but the About quote sat at a fixed 10% from the bottom, so the lifted cue landed on the quote. The quote now sits a fixed 52px above the cue's own position, whatever the toolbar share. */
+  @media (max-width:767px){
+    .rail-side{bottom:calc(clamp(28px,6vw,64px) + 52px)}
+    @supports (height:100svh){.rail-side{bottom:calc(clamp(28px,6vw,64px) + (100vh - 100svh) + 52px)}}
+  }
+  @media (max-width:767px) and (max-height:600px){
+    .rail-side{bottom:calc(12px + 52px)}
+    @supports (height:100svh){.rail-side{bottom:calc(12px + (100vh - 100svh) + 52px)}}
+  }
+  /* short portrait phones (568-700px high): compact menu so the tall About quote never runs into it */
+  @media (max-width:767px) and (max-height:700px) and (min-height:421px){
+    .menu-list{top:9%}
+    .menu-list .item{font-size:1rem;margin-bottom:.35rem;padding:.15rem .6rem}
+    .menu-list .item.active{font-size:1.2rem}
+    .rail-side p{font-size:15px;line-height:1.4}
+  }
+  /* phones in landscape (568x320, 667x375): same two-column layout as desktop (menu left, quote right, words centered) so nothing stacks on the 320-375px height */
+  @media (max-width:767px) and (orientation:landscape){
+    .menu-list{left:6%;right:auto;width:auto;margin:0;top:50%;text-align:left}
+    .menu-list .item{font-size:.95rem;margin-bottom:.2rem;padding:.1rem .5rem}
+    .menu-list .item.active{font-size:1.1rem}
+    .rail-side{left:42%;right:6%;top:50%;bottom:auto;transform:translateY(-50%)}
+    .rail-side p{font-size:14px;line-height:1.3}
+    .kw-row{padding-top:0}
+  }
   /* 15.12. Marc: the cue must never sit on text. It fades out the moment the page content below the rail (About) starts to enter the screen. */
   .scroll-hint.hint-off{opacity:0 !important}
   .scroll-hint .intro-hint{opacity:.85;color:var(--ink)}

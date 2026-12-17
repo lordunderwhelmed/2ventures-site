@@ -207,7 +207,8 @@
     .rail{padding-top:58vh;padding-bottom:50vh}
     .spacer,.spacer[data-row="0"]{height:36vh}
     .spacer[data-row="3"]{height:18vh}
-    .spacer.spacer--kinetic{height:30vh}
+    /* 17.12. Marc (via Her): on phones the six words flew past in ~200px of finger travel each. 80vh per word gives each one about three times the scroll to come in, hold and leave, one after another. Desktop (>=768px) keeps 30vh. */
+    .spacer.spacer--kinetic{height:80vh}
   }
   /* Writing quote: same centered position + format as the other rail quotes (Marc) */
   .rail-side[data-idx="4"] p{font-size:clamp(18px,2vw,26px)}
